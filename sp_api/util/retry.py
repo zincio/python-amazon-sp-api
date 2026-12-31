@@ -30,7 +30,7 @@ def retry(exception_classes=None, tries=10, delay=5, rate=1.3):
         def wrapper(*args, **kwargs):
             try:
                 return function(*args, **kwargs)
-            except exception_classes, e:
+            except exception_classes as e:
                 if tries_counter.get(u'count') + 1 > tries:
                     raise e
 

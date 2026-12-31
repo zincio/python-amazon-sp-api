@@ -1,5 +1,4 @@
 from __future__ import absolute_import
-import urllib2, urllib, urlparse
 
 from sp_api.base import Client, sp_endpoint, fill_query_params, IneligibilityReasonList, ApiResponse
 
@@ -78,7 +77,7 @@ class FbaInboundEligibility(Client):
             for ineligibility_option in ineligibility_list:
                 try:
                     errors.append(ineligibility_option + u": " + IneligibilityReasonList[ineligibility_option].value)
-                except KeyError, error:
+                except KeyError as error:
                     errors.append(error)
             api_response.payload.update({
                 u"ineligibilityReasonListMessage": errors

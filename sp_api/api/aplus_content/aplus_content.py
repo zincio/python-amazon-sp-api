@@ -1,5 +1,4 @@
 from __future__ import absolute_import
-import urllib2, urllib, urlparse
 from sp_api.base import Client, sp_endpoint, fill_query_params, ApiResponse
 
 

@@ -1,8 +1,9 @@
 from __future__ import absolute_import
+import six
 from enum import Enum
 
 
-class ReportType(unicode, Enum):
+class ReportType(six.text_type, Enum):
     GET_V2_SELLER_PERFORMANCE_REPORT = u'GET_V2_SELLER_PERFORMANCE_REPORT'
     GET_FLAT_FILE_OPEN_LISTINGS_DATA = u'GET_FLAT_FILE_OPEN_LISTINGS_DATA'
     GET_MERCHANT_LISTINGS_ALL_DATA = u'GET_MERCHANT_LISTINGS_ALL_DATA'

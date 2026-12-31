@@ -1,8 +1,9 @@
 from __future__ import absolute_import
+import six
 from enum import Enum
 
 
-class ReportStatus(unicode, Enum):
+class ReportStatus(six.text_type, Enum):
     CANCELLED = u"CANCELLED"
     DONE = u"DONE"
     FATAL = u"FATAL"

@@ -1,5 +1,4 @@
 from __future__ import absolute_import
-import urllib
 
 from sp_api.base import Client, Marketplaces, sp_endpoint, ApiResponse
 from sp_api.base.InventoryEnums import InventoryGranularity

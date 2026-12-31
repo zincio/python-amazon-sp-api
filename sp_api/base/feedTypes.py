@@ -1,8 +1,9 @@
 from __future__ import absolute_import
+import six
 from enum import Enum
 
 
-class FeedType(unicode, Enum):
+class FeedType(six.text_type, Enum):
     JSON_LISTINGS_FEED = u'JSON_LISTINGS_FEED'
     POST_PRODUCT_DATA = u'POST_PRODUCT_DATA'
     POST_INVENTORY_AVAILABILITY_DATA = u'POST_INVENTORY_AVAILABILITY_DATA'

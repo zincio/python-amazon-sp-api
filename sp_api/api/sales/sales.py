@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 from __future__ import absolute_import
-import urllib
+import six
+from six.moves.urllib.parse import quote_plus
 from datetime import datetime
 
 from sp_api.base import Client, Marketplaces, sp_endpoint, Granularity, ApiResponse
@@ -64,7 +65,7 @@ class Sales(Client):
         if granularityTimeZone:
             kwargs.update({u'granularityTimeZone': granularityTimeZone})
         if u'sku' in kwargs:
-            kwargs.update({u'sku': urllib.quote_plus(kwargs.pop(u'sku'))})
+            kwargs.update({u'sku': quote_plus(kwargs.pop(u'sku'))})
         return self._request(kwargs.pop(u'path'), params=kwargs)
 
     @staticmethod
@@ -78,7 +79,7 @@ class Sales(Client):
         Returns:
 
         """
-        if isinstance(datetime_obj, unicode):
+        if isinstance(datetime_obj, six.text_type):
             return datetime_obj
         fmt = u'%Y-%m-%dT%H:%M:%S%z'
         return datetime_obj.strftime(fmt)[:-2] + u':00'

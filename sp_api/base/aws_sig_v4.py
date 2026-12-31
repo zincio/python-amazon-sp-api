@@ -9,7 +9,7 @@ import logging
 from collections import OrderedDict
 from requests.auth import AuthBase
 from requests.compat import urlencode, quote, urlparse
-from itertools import imap
+from six.moves import map
 
 __version__ = u'0.4'
 
@@ -44,13 +44,13 @@ class AWSSigV4(AuthBase):
 
         # sort query parameters alphabetically
         if len(p.query) > 0:
-            split_query_parameters = list(imap(lambda param: param.split(u'='), p.query.split(u'&')))
+            split_query_parameters = list(map(lambda param: param.split(u'='), p.query.split(u'&')))
             ordered_query_parameters = sorted(split_query_parameters, key=lambda param: (param[0], param[1]))
         else:
             ordered_query_parameters = list()
 
         ordered_query_parameters = [[elm[0], elm[1].replace(u'+', u'%20')] for elm in ordered_query_parameters] # hack to get around amazon bug
-        canonical_querystring = u"&".join(imap(lambda param: u"=".join(param), ordered_query_parameters))
+        canonical_querystring = u"&".join(map(lambda param: u"=".join(param), ordered_query_parameters))
 
         headers_to_sign = {u'host': host, u'x-amz-date': self.amzdate}
         if self.aws_session_token is not None:
@@ -58,7 +58,7 @@ class AWSSigV4(AuthBase):
             r.headers[u'x-amz-security-token'] = self.aws_session_token
 
         ordered_headers = OrderedDict(sorted(headers_to_sign.items(), key=lambda t: t[0]))
-        canonical_headers = u''.join(imap(lambda h: u":".join(h) + u'\n', ordered_headers.items()))
+        canonical_headers = u''.join(map(lambda h: u":".join(h) + u'\n', ordered_headers.items()))
         signed_headers = u';'.join(ordered_headers.keys())
 
         if r.method == u'GET':

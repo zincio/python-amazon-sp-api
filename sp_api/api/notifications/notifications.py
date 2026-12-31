@@ -1,4 +1,5 @@
 from __future__ import absolute_import
+import six
 from sp_api.base.helpers import sp_endpoint, fill_query_params
 from sp_api.base import Client, Marketplaces, deprecated, NotificationType, ApiResponse
 
@@ -63,7 +64,7 @@ class Notifications(Client):
         }
         return self._request(fill_query_params(kwargs.pop(u'path'),
                                                notification_type if isinstance(notification_type,
-                                                                               unicode) else notification_type.value),
+                                                                               six.text_type) else notification_type.value),
                              data=dict(kwargs, **data))
 
     @sp_endpoint(u'/notifications/v1/subscriptions/{}')
@@ -96,7 +97,7 @@ class Notifications(Client):
 
         """
         return self._request(fill_query_params(kwargs.pop(u'path'), notification_type if isinstance(notification_type,
-                                                                                                   unicode) else notification_type.value),
+                                                                                                   six.text_type) else notification_type.value),
                              params=dict(kwargs))
 
     @sp_endpoint(u'/notifications/v1/subscriptions/{}/{}', method=u'DELETE')
@@ -131,7 +132,7 @@ class Notifications(Client):
         """
         return self._request(
             fill_query_params(kwargs.pop(u'path'),
-                              notification_type if isinstance(notification_type, unicode) else notification_type.value,
+                              notification_type if isinstance(notification_type, six.text_type) else notification_type.value,
                               subscription_id),
             params=dict(kwargs))
 

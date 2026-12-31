@@ -1,5 +1,5 @@
 from __future__ import absolute_import
-import urllib2, urllib, urlparse
+from six.moves.urllib.parse import quote_plus
 
 from sp_api.base import Client, sp_endpoint, fill_query_params, ApiResponse
 
@@ -77,7 +77,7 @@ class Catalog(Client):
             ListCatalogItemsResponse:
         """
         if u'Query' in kwargs:
-            kwargs.update({u'Query': urllib.quote_plus(kwargs.pop(u'Query'))})
+            kwargs.update({u'Query': quote_plus(kwargs.pop(u'Query'))})
         return self._request(kwargs.pop(u'path'), params=kwargs)
 
     @sp_endpoint(u'/catalog/v0/categories')
@@ -106,5 +106,5 @@ class Catalog(Client):
             ListCatalogCategoriesResponse:
         """
         if u'Query' in kwargs:
-            kwargs.update({u'Query': urllib.quote_plus(kwargs.pop(u'Query'))})
+            kwargs.update({u'Query': quote_plus(kwargs.pop(u'Query'))})
         return self._request(kwargs.pop(u'path'), params=kwargs)

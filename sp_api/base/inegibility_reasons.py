@@ -1,8 +1,9 @@
 from __future__ import absolute_import
+import six
 from enum import Enum
 
 
-class IneligibilityReasonList(unicode, Enum):
+class IneligibilityReasonList(six.text_type, Enum):
     FBA_INB_0004 = u"Missing package dimensions. This product is missing necessary information; dimensions need to be provided in the manufacturer's original packaging."
     FBA_INB_0006 = u"The SKU for this product is unknown or cannot be found."
     FBA_INB_0007 = u"Product Under Dangerous Goods (Hazmat) Review. We do not have enough information to determine what the product is or comes with to enable us to complete our dangerous goods review. Until you provide the necessary information, the products will not be available for sale and you will not be able to send more units to Amazon fulfillment centers. You will need to add more details to the product listings, such as a clear title, bullet points, description, and image. The review process takes 4 business days."

@@ -1,8 +1,9 @@
 from __future__ import absolute_import
+import six
 from enum import Enum
 
 
-class NotificationType(unicode, Enum):
+class NotificationType(six.text_type, Enum):
     ANY_OFFER_CHANGED = u'ANY_OFFER_CHANGED'
     FEED_PROCESSING_FINISHED = u'FEED_PROCESSING_FINISHED'
     FBA_OUTBOUND_SHIPMENT_STATUS = u'FBA_OUTBOUND_SHIPMENT_STATUS'

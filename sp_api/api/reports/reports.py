@@ -1,6 +1,6 @@
 from __future__ import with_statement
 from __future__ import absolute_import
-import urllib2, urllib, urlparse
+import six
 import zlib
 from datetime import datetime
 from io import BytesIO, StringIO
@@ -380,7 +380,7 @@ class Reports(Client):
 
     @staticmethod
     def _handle_file(file, document, encoding):
-        if isinstance(file, unicode):
+        if isinstance(file, six.text_type):
             with open(file, u"w+", encoding=encoding) as text_file:
                 text_file.write(document)
         elif isinstance(file, BytesIO):

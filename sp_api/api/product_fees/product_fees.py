@@ -1,5 +1,6 @@
 from __future__ import absolute_import
-from urllib import quote_plus
+import six
+from six.moves.urllib.parse import quote_plus
 
 from sp_api.base.helpers import sp_endpoint, fill_query_params
 from sp_api.base import Client, ApiResponse
@@ -114,7 +115,7 @@ class ProductFees(Client):
         """
         return {
             u'FeesEstimateRequest': {
-                u'Identifier': identifier or unicode(price),
+                u'Identifier': identifier or six.text_type(price),
                 u'PriceToEstimateFees': {
                     u'ListingPrice': {
                         u'Amount': price,

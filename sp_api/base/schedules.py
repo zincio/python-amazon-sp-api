@@ -1,8 +1,9 @@
 from __future__ import absolute_import
+import six
 from enum import Enum
 
 
-class Schedules(unicode, Enum):
+class Schedules(six.text_type, Enum):
     MINUTES_5 = u"PT5M"
     MINUTES_15 = u"PT15M"
     MINUTES_30 = u"PT30M"

@@ -1,5 +1,6 @@
 from __future__ import with_statement
 from __future__ import absolute_import
+import six
 from io import BytesIO
 import hashlib
 import base64
@@ -30,16 +31,16 @@ def sp_endpoint(path, method=u'GET'):
 def create_md5(file):
     hash_md5 = hashlib.md5()
     if isinstance(file, BytesIO):
-        for chunk in iter(lambda: file.read(4096), ''):
+        for chunk in iter(lambda: file.read(4096), b''):
             hash_md5.update(chunk)
         file.seek(0)
         return base64.b64encode(hash_md5.digest()).decode()
-    if isinstance(file, unicode):
+    if isinstance(file, six.text_type):
         with open(file, u"rb") as f:
-            for chunk in iter(lambda: f.read(4096), ''):
+            for chunk in iter(lambda: f.read(4096), b''):
                 hash_md5.update(chunk)
         return base64.b64encode(hash_md5.digest()).decode()
-    for chunk in iter(lambda: file.read(4096), ''):
+    for chunk in iter(lambda: file.read(4096), b''):
         hash_md5.update(chunk)
     return base64.b64encode(hash_md5.digest()).decode()
 
